@@ -1,0 +1,316 @@
+محقق, [12/12/2026 7:18 PM]
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+    <title> راهینو | داشبورد شخصی</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">ه</div>
+            <div>
+                <h2>راهینو</h2>
+                <span>دستیار زندگی تو</span>
+            </div>
+        </div>
+
+        <div class="menu-title">منوی اصلی</div>
+
+        <nav>
+            <button class="nav-item active" onclick="showSection('home', this)">⌂ داشبورد</button>
+            <button class="nav-item" onclick="showSection('tasks', this)">▤ کارهای من</button>
+            <button class="nav-item" onclick="showSection('study', this)">▣ برنامه درسی</button>
+            <button class="nav-item" onclick="showSection('habits', this)">✧ عادت‌های من</button>
+            <button class="nav-item" onclick="showSection('focus', this)">◷ حالت تمرکز</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="quote">
+                <span>یادت باشه</span>
+                <p>قدم‌های کوچک، تغییرهای بزرگ می‌سازند.</p>
+            </div>
+            <p class="version">نسخه ۱.۰</p>
+        </div>
+    </aside>
+
+    <main class="content">
+
+        <header class="topbar">
+            <div>
+                <span class="muted">خوش اومدی!</span>
+                <h1>روزت رو با انگیزه شروع کن ☀</h1>
+            </div>
+            <div class="date-box" id="today"></div>
+        </header>
+
+        <section id="home" class="page active">
+
+            <div class="welcome-card">
+                <div>
+                    <span>امروز فرصت تازه‌ایه</span>
+                    <h2>برای خودت یک روز فوق‌العاده بساز.</h2>
+                    <p>هر قدم کوچیک تو رو به هدفت نزدیک‌تر می‌کنه.</p>
+                </div>
+                <div class="welcome-symbol">✦</div>
+            </div>
+
+            <div class="section-heading">
+                <h2>خلاصه عملکرد امروز</h2>
+                <span>نگاهی به وضعیتت</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>کارهای امروز</span>
+                    <strong id="totalTasks">۰</strong>
+                    <small>تعداد کل کارها</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>کارهای انجام‌شده</span>
+                    <strong id="doneTasks">۰</strong>
+                    <small>تکمیل‌شده‌ها</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>درصد پیشرفت</span>
+                    <strong id="progressText">۰٪</strong>
+                    <small>عملکرد امروز</small>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <div class="section-heading">
+                        <h2>پیشرفت روزانه</h2>
+                        <span>هدف امروز</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progressBar"></div>
+                    </div>
+
+                    <p class="progress-description" id="progressMessage">
+                        هنوز کاری ثبت نکردی. از همین حالا شروع کن!
+                    </p>
+                </div>
+
+                <div class="panel">
+                    <div class="section-heading">
+                        <h2>کارهای امروز</h2>
+                        <button onclick="showSection('tasks')">مشاهده همه ←</button>
+                    </div>
+
+                    <div id="homeTasks">
+                        <p class="empty">هنوز کاری اضافه نکردی.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+<section id="tasks" class="page">
+
+    <div class="tasks-page">
+
+        <div class="tasks-hero">
+            <div class="tasks-hero-content">
+               
+                <h2>مدیریت هوشمند کارها</h2>
+                <p>برنامه‌هایت را با نظم، آرامش و تمرکز مدیریت کن.</p>
+            </div>
+
+        
+        </div>
+
+        <div class="tasks-overview">
+            <div class="overview-label">
+                
+                <span class="live-status">● فضای شخصی شما</span>
+            </div>
+        </div>
+
+        <div class="panel tasks-main-panel">
+
+            <div class="tasks-toolbar">
+                <div>
+                   
+                    <h3>فهرست کارهای من</h3>
+                    <p>هر قدم کوچک، یک پیشرفت بزرگ است.</p>
+                </div>
+            </div>
+
+            <div class="add-form">
+                <input
+                    id="taskInput"
+                    type="text"
+                    placeholder="کار جدیدت را اینجا بنویس..."
+                >
+
+                <button
+                    class="primary-btn"
+                    onclick="addTask()">
+                    <span>+</span>
+                    افزودن کار
+                </button>
+            </div>
+
+            <div class="tasks-divider"></div>
+
+            <div class="task-list-heading">
+                <h4>برنامه‌های ثبت‌شده</h4>
+               
+            </div>
+
+            <div id="taskList">
+                <p class="empty">
+                    هنوز کاری ثبت نشده است.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="tasks-footer">
+          
+            <p>با استمرار، به بهترین نسخه خودت نزدیک‌تر شو.</p>
+        </div>
+
+    </div>
+
+</section>
+
+        <section id="study" class="page">
+            <div class="section-heading">
+                <h2>برنامه درسی</h2>
+                <span>برای یادگیری بهتر</span>
+            </div>
+            <div class="panel">
+                <h3>برنامه‌ریزی تحصیلی</h3>
+                <p class="muted"><div class="schedule-header">
+    <h3>برنامه هفتگی من</h3>
+    <button id="addClassBtn" class="primary-btn">
+        + افزودن کلاس
+    </button>
+</div>
+
+<div id="scheduleGrid" class="schedule-grid">
+</div><div id="classModal" class="class-modal" style="display: none;">
+    <div class="class-form">
+        <h3>افزودن کلاس جدید</h3>
+
+        <label>نام درس</label>
+        <input type="text" id="className" placeholder="مثلاً ریاضی">
+
+        <label>روز کلاس</label>
+        <select id="classDay">
+            <option value="شنبه">شنبه</option>
+            <option value="یکشنبه">یکشنبه</option>
+            <option value="دوشنبه">دوشنبه</option>
+            <option value="سه‌شنبه">سه‌شنبه</option>
+            <option value="چهارشنبه">چهارشنبه</option>
+            <option value="پنجشنبه">پنجشنبه</option>
+            <option value="جمعه">جمعه</option>
+        </select>
+
+        <label>ساعت شروع</label>
+        <input type="time" id="classStart" step="60">
+
+        <label>ساعت پایان</label>
+        <input type="time" id="classEnd" step="60">
+
+        <button id="saveClassBtn" class="primary-btn">ذخیره کلاس</button>
+        <button id="closeClassBtn">انصراف</button>
+    </div>
+</div></p>
+            </div>
+        </section>
+
+        <section id="habits" class="page">
+            <div class="section-heading">
+                <h2>عادت‌های من</h2>
+                <span>تغییر از عادت‌های کوچک شروع می‌شود</span>
+            </div>
+          <div class="panel habits-panel">
+
+    <div class="habits-top">
+        <div>
+            <h3>عادت‌های روزانه من</h3>
+            <p class="muted">قدم‌های کوچک، تغییرات بزرگ</p>
+        </div>
+
+        <span class="habit-date" id="habitDate"></span>
+    </div>
+
+    <div class="habit-stats">
+
+        <div class="habit-stat">
+            <span>🌱</span>
+            <strong id="totalHabits">0</strong>
+            <small>کل عادت‌ها</small>
+        </div>
+
+        <div class="habit-stat">
+            <span>⭐</span>
+            <strong id="completedHabits">0</strong>
+            <small>انجام شده</small>
+        </div>
+
+        <div class="habit-stat">
+            <span>🔥</span>
+            <strong id="habitStreak">0</strong>
+            <small>روزهای متوالی</small>
+        </div>
+
+    </div>
+
+    <div class="habit-add-box">
+        <input
+            type="text"
+            id="habitInput"
+            placeholder="یک عادت جدید بنویس..."
+        >
+
+        <button id="addHabitBtn" class="primary-btn">
+            + افزودن عادت
+        </button>
+    </div>
+
+    <div class="habit-list" id="habitList">
+        <p class="muted">هنوز عادتی اضافه نکرده‌ای.</p>
+    </div>
+
+</div>
+        </section>
+
+        <section id="focus" class="page">
+            <div class="section-heading">
+                <h2>حالت تمرکز</h2>
+                <span>زمانی برای خودت</span>
+            </div>
+            <div class="panel focus-panel">
+                <div id="timer">25:00</div>
+                <p>زمان تمرکز</p>
+                <button class="primary-btn" onclick="startTimer()">شروع تمرکز</button>
+                <button class="secondary-btn" onclick="resetTimer()">شروع مجدد</button>
+            </div>
+        </section>
+
+        <footer>
+            راهینو | همراه تو در مسیر پیشرفت
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

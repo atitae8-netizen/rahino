@@ -1,0 +1,768 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --dark: #49352D;
+    --brown: #765746;
+    --caramel: #B58A68;
+    --cream: #F7F1E8;
+    --white: #FFFCF8;
+    --beige: #E9DDCF;
+    --text: #49352D;
+    --muted: #9B8879;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: var(--dark);
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--caramel);
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 21px;
+}
+
+.brand span {
+    color: #D8C6B7;
+    font-size: 12px;
+}
+
+.menu-title {
+    color: #BCA99A;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: grid;
+    gap: 10px;
+}
+
+.nav-item {
+    background: transparent;
+    border: none;
+    color: #E9DDD3;
+    text-align: right;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: var(--brown);
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.quote {
+    background: #5C4438;
+    border-radius: 15px;
+    padding: 18px;
+    line-height: 2;
+}
+
+.quote span {
+    color: #D5AE8E;
+    font-size: 12px;
+}
+
+.quote p {
+    font-size: 13px;
+}
+
+.version {
+    color: #BCA99A;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.date-box {
+    background: var(--white);
+    padding: 13px 20px;
+    border-radius: 13px;
+    color: var(--brown);
+    font-size: 13px;
+}
+
+.welcome-card {
+    background: linear-gradient(120deg, #765746, #49352D);
+    color: white;
+    border-radius: 22px;
+    padding: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 190px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px #49352D20;
+}
+
+.welcome-card span {
+    color: #E5C5A8;
+    font-size: 13px;
+}
+
+.welcome-card h2 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.welcome-card p {
+    color: #E5D8CD;
+    font-size: 13px;
+}
+
+.welcome-symbol {
+    font-size: 95px;
+    color: #D4A77F;
+    opacity: 0.8;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 18px;
+    gap: 10px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+}
+
+.section-heading span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.section-heading button {
+    background: none;
+    border: none;
+    color: var(--brown);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.stat-card,
+.panel {
+    background: var(--white);
+    border: 1px solid #EDE3D8;
+    border-radius: 18px;
+    padding: 23px;
+    box-shadow: 0 5px 20px #49352D08;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-card strong {
+    font-size: 30px;
+    color: var(--brown);
+}
+
+.stat-card small {
+    color: #A99A8D;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.progress-track {
+    background: var(--beige);
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 25px 0 15px;
+}
+
+
+#progressBar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--caramel), var(--brown));
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+.progress-description,
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.page {
+    display: none;
+    animation: appear 0.35s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.add-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--beige);
+    border-radius: 12px;
+    outline: none;
+    background: var(--cream);
+}
+
+.add-form input:focus {
+    border-color: var(--caramel);
+}
+
+.primary-btn,
+.secondary-btn {
+    border: none;
+    border-radius: 11px;
+    padding: 12px 20px;
+}
+
+.primary-btn {
+    background: var(--brown);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: var(--beige);
+    color: var(--dark);
+}
+
+.task-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--beige);
+}
+
+.task-row input {
+    accent-color: var(--brown);
+    width: 17px;
+    height: 17px;
+}
+
+.task-row span {
+    flex: 1;
+}
+
+.task-row.done span {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.delete-btn {
+    border: none;
+    background: #F5E6DF;
+    color: #9A5C48;
+    border-radius: 8px;
+    padding: 7px 10px;
+}
+
+.focus-panel {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+#timer {
+    font-size: 65px;
+    font-weight: 800;
+    color: var(--brown);
+    margin: 20px;
+    direction: ltr;
+}
+
+.focus-panel p {
+    margin-bottom: 25px;
+    color: var(--muted);
+}
+
+footer {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 45px;
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 190px;
+        padding: 20px 12px;
+    }
+
+    .content {
+        padding: 22px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    .menu-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    nav {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .nav-item {
+        white-space: nowrap;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .topbar h1 {
+        font-size: 17px;
+    }
+
+    .welcome-card {
+        padding: 22px;
+    }
+
+    .welcome-card h2 {
+        font-size: 18px;
+    }
+
+    .welcome-symbol {
+        font-size: 55px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .add-form {
+        flex-direction: column;
+    }
+}
+/* Weekly Study Schedule */
+
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.schedule-day {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid #e8def5;
+    border-radius: 16px;
+    padding: 15px;
+    min-height: 100px;
+}
+
+.schedule-day h4 {
+    margin: 0 0 12px;
+    color: #3d1a0a;
+}
+
+.schedule-class {
+    background: #f3ecfa;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.schedule-class p {
+    margin: 5px 0;
+}
+
+@media (max-width: 500px) {
+    .schedule-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Study Class Modal */
+
+.class-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(55, 39, 29, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.class-form {
+    background: #FFF9F2;
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(70, 45, 30, 0.2);
+}
+
+.class-form h3 {
+    color: #704B35;
+    margin-bottom: 20px;
+}
+
+.class-form label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #79563F;
+    font-size: 14px;
+}
+
+.class-form input,
+.class-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E5D2BE;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #4B3528;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.class-form input:focus,
+.class-form select:focus {
+    border-color: #A77B58;
+}
+
+.class-form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#saveClassBtn {
+    background: #79563F;
+    color: #FFFFFF;
+}
+
+#closeClassBtn {
+    background: #EDE0D2;
+    color: #704B35;
+}
+input[type="time"]::-webkit-datetime-edit-second-field {
+    display: none;
+}
+/* ===== MY HABITS SECTION ===== */
+
+.habits-panel {
+    padding: 25px;
+    border-radius: 22px;
+}
+
+.habits-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.habits-top h3 {
+    color: #5B4032;
+    margin-bottom: 6px;
+}
+
+.habit-date {
+    background: #EDE1D6;
+    color: #765743;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.habit-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.habit-stat {
+    background: #F3E9DF;
+    border-radius: 16px;
+    padding: 18px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.habit-stat span {
+    font-size: 25px;
+}
+
+.habit-stat strong {
+    color: #684832;
+    font-size: 23px;
+}
+
+.habit-stat small {
+    color: #927967;
+    font-size: 12px;
+}
+
+.habit-add-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.habit-add-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #D9C5B5;
+    border-radius: 12px;
+    background: #FFFCF8;
+    color: #5B4032;
+    outline: none;
+}
+
+.habit-add-box input:focus {
+    border-color: #A77D60;
+}
+
+.habit-add-box button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.habit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+@media (max-width: 480px) {
+    .habits-panel {
+        padding: 16px;
+    }
+
+    .habit-add-box {
+        flex-direction: column;
+    }
+
+    .habit-add-box button {
+        width: 100%;
+    }
+}
+/* ===== HABIT ITEMS DESIGN ===== */
+
+.habit-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 18px;
+    background: linear-gradient(135deg, #FFF9F2, #F1E5D9);
+    border: 1px solid #E5D2C1;
+    border-radius: 17px;
+    box-shadow: 0 4px 12px rgba(91, 64, 50, 0.06);
+    transition: 0.3s ease;
+}
+
+.habit-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(91, 64, 50, 0.12);
+}
+
+.habit-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    color: #604635;
+    font-weight: 600;
+}
+
+.habit-info input {
+    width: 19px;
+    height: 19px;
+    accent-color: #98745C;
+    cursor: pointer;
+}
+
+.habit-item.completed {
+    background: #E8E9DB;
+    border-color: #C8CFB7;
+}
+
+.habit-item.completed .habit-info span {
+    text-decoration: line-through;
+    color: #8A9278;
+}
+
+.habit-delete {
+    background: #F3E0D9;
+    color: #9B6251;
+    border: 1px solid #E8C9BD;
+    border-radius: 10px;
+    padding: 8px 13px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.25s;
+}
+
+.habit-delete:hover {
+    background: #A86D5C;
+    color: white;
+    transform: scale(1.05);
+}
